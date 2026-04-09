@@ -1,0 +1,79 @@
+<mujoco model="robot_arm">
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+
+  <worldbody>
+    <light diffuse=".5 .5 .5" pos="0 0 3" dir="0 0 -1"/>
+    <geom type="plane" size="5 5 0.1" rgba=".9 .9 .9 1"/>
+
+    <!-- Robot 1 -->
+    <body name="robot_1" pos="-1 0 0.5">
+      <joint name="r1_base_rotate" type="hinge" axis="0 0 1"/>
+      <geom type="cylinder" size="0.1 0.25" rgba="0.2 0.5 0.8 1"/>
+      <body name="r1_link1" pos="0 0 0.5">
+        <joint name="r1_shoulder" type="hinge" axis="0 1 0"/>
+        <geom type="capsule" size="0.06" fromto="0 0 0 0 0 0.4" rgba="0.3 0.6 0.9 1"/>
+        <body name="r1_link2" pos="0 0 0.4">
+          <joint name="r1_elbow" type="hinge" axis="0 1 0"/>
+          <geom type="capsule" size="0.05" fromto="0 0 0 0 0 0.3" rgba="0.4 0.7 1.0 1"/>
+          <body name="r1_end_effector" pos="0 0 0.3">
+            <joint name="r1_wrist" type="hinge" axis="0 1 0"/>
+            <geom type="sphere" size="0.04" rgba="1 0.3 0.3 1"/>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- Robot 2 -->
+    <body name="robot_2" pos="1 0 0.5">
+      <joint name="r2_base_rotate" type="hinge" axis="0 0 1"/>
+      <geom type="cylinder" size="0.1 0.25" rgba="0.8 0.5 0.2 1"/>
+      <body name="r2_link1" pos="0 0 0.5">
+        <joint name="r2_shoulder" type="hinge" axis="0 1 0"/>
+        <geom type="capsule" size="0.06" fromto="0 0 0 0 0 0.4" rgba="0.9 0.6 0.3 1"/>
+        <body name="r2_link2" pos="0 0 0.4">
+          <joint name="r2_elbow" type="hinge" axis="0 1 0"/>
+          <geom type="capsule" size="0.05" fromto="0 0 0 0 0 0.3" rgba="1.0 0.7 0.4 1"/>
+          <body name="r2_end_effector" pos="0 0 0.3">
+            <joint name="r2_wrist" type="hinge" axis="0 1 0"/>
+            <geom type="sphere" size="0.04" rgba="0.3 1 0.3 1"/>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- Robot 3 -->
+    <body name="robot_3" pos="0 1.5 0.5">
+      <joint name="r3_base_rotate" type="hinge" axis="0 0 1"/>
+      <geom type="cylinder" size="0.1 0.25" rgba="0.5 0.8 0.2 1"/>
+      <body name="r3_link1" pos="0 0 0.5">
+        <joint name="r3_shoulder" type="hinge" axis="0 1 0"/>
+        <geom type="capsule" size="0.06" fromto="0 0 0 0 0 0.4" rgba="0.6 0.9 0.3 1"/>
+        <body name="r3_link2" pos="0 0 0.4">
+          <joint name="r3_elbow" type="hinge" axis="0 1 0"/>
+          <geom type="capsule" size="0.05" fromto="0 0 0 0 0 0.3" rgba="0.7 1.0 0.4 1"/>
+          <body name="r3_end_effector" pos="0 0 0.3">
+            <joint name="r3_wrist" type="hinge" axis="0 1 0"/>
+            <geom type="sphere" size="0.04" rgba="0.3 0.3 1 1"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="r1_motor_base" joint="r1_base_rotate" gear="50"/>
+    <motor name="r1_motor_shoulder" joint="r1_shoulder" gear="50"/>
+    <motor name="r1_motor_elbow" joint="r1_elbow" gear="50"/>
+    <motor name="r1_motor_wrist" joint="r1_wrist" gear="20"/>
+
+    <motor name="r2_motor_base" joint="r2_base_rotate" gear="50"/>
+    <motor name="r2_motor_shoulder" joint="r2_shoulder" gear="50"/>
+    <motor name="r2_motor_elbow" joint="r2_elbow" gear="50"/>
+    <motor name="r2_motor_wrist" joint="r2_wrist" gear="20"/>
+
+    <motor name="r3_motor_base" joint="r3_base_rotate" gear="50"/>
+    <motor name="r3_motor_shoulder" joint="r3_shoulder" gear="50"/>
+    <motor name="r3_motor_elbow" joint="r3_elbow" gear="50"/>
+    <motor name="r3_motor_wrist" joint="r3_wrist" gear="20"/>
+  </actuator>
+</mujoco>
